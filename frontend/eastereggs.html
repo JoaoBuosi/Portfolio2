@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Easter Eggs</title>
+  <style>
+    body { font-family: sans-serif; text-align:center; margin:50px; }
+    #brand { display:inline-block; padding:10px 20px; background:#0ea5e9; color:#fff; border-radius:8px; cursor:pointer; }
+    #brand-msg { margin: 20px 0; font-weight: bold; font-size: 1.2rem; }
+    #secret-btn { display:none; position:fixed; bottom:20px; right:20px; padding:12px 20px; background:#f59e0b; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:bold; }
+    #secret-btn:hover { background:#d97706; }
+    /* Área invisível no canto inferior direito */
+    #invisible-area { position:fixed; bottom:0; right:0; width:50px; height:50px; z-index:1; }
+  </style>
+</head>
+<body>
+
+<!-- Easter Eggs -->
+<div id="secret-area"></div> <!-- imagem/botão secreto aparecerá aqui -->
+
+<script>
+  // Easter egg código "joao"
+  const secretArea = document.getElementById('secret-area');
+  const joaoCode = ['j','o','a','o'];
+  let joaoBuffer = [];
+
+  window.addEventListener('keydown', e => {
+    joaoBuffer.push(e.key.toLowerCase());
+    joaoBuffer = joaoBuffer.slice(-joaoCode.length);
+
+    if(joaoCode.every((k,i)=>joaoBuffer[i]===k)){
+      // Cria a imagem como botão se ainda não existir
+      if(!document.getElementById('joao-btn')){
+        const imgBtn = document.createElement('img');
+        imgBtn.id = 'joao-btn';
+        imgBtn.src = 'joao-button.png'; // substitua pelo caminho da imagem
+        imgBtn.style.position = 'fixed';
+        imgBtn.style.bottom = '20px';
+        imgBtn.style.right = '20px';
+        imgBtn.style.width = '100px';
+        imgBtn.style.height = '100px';
+        imgBtn.style.cursor = 'pointer';
+        imgBtn.style.zIndex = '1000';
+        imgBtn.title = 'Go to João!';
+
+        imgBtn.addEventListener('click', ()=>{
+          window.location.href = 'joao.html';
+        });
+
+        secretArea.appendChild(imgBtn);
+      }
+    }
+  });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>João</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      background: #0b0d12;
+      overflow: hidden;
+      position: relative;
+      font-family: sans-serif;
+    }
+
+    /* Personagem maior */
+    #joao {
+      position: absolute;
+      bottom: 50px;
+      left: -250px; /* fora da tela */
+      width: 450px;
+      height: 450px;
+      background: url('joao.png') no-repeat center/contain;
+      transition: left 5s linear;
+    }
+
+    /* Simulação de andando: leve subida e descida */
+    @keyframes walk {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Joia / gesto */
+    #joia {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: url('joia.png') no-repeat center/contain;
+      bottom: 320px; /* acima do personagem */
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    /* Sinal de joia: leve movimento lateral */
+    @keyframes joiaSignal {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(5deg); }
+      50% { transform: scale(1.2) rotate(-5deg); }
+      75% { transform: scale(1.1) rotate(5deg); }
+    }
+
+    /* Botão voltar */
+    #btn-voltar {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      background-color: #ffcc00;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+    }
+
+    #btn-voltar:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div id="joao"></div>
+  <div id="joia"></div>
+
+  <!-- Botão voltar -->
+  <button id="btn-voltar" onclick="window.location.href='site.html'">Voltar</button>
+
+  <script>
+    const joao = document.getElementById('joao');
+    const joia = document.getElementById('joia');
+
+    // João andando
+    joao.style.animation = 'walk 0.5s infinite';
+
+    // Movimento para o centro
+    setTimeout(() => {
+      joao.style.left = '50%';
+      joao.style.transform = 'translateX(-50%)';
+    }, 500);
+
+    // Ao chegar no centro, faz sinal da joia
+    joao.addEventListener('transitionend', () => {
+      // Para de "andar"
+      joao.style.animation = '';
+
+      // Mostra joia
+      joia.style.opacity = 1;
+      joia.style.transform = 'scale(1)';
+
+      // Anima a joia sinalizando
+      joia.style.animation = 'joiaSignal 1s infinite';
+    });
+  </script>
+</body>
+</html>
